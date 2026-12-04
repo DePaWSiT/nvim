@@ -14,8 +14,10 @@ return {
           require("conform").format(
             { formatters = formatters.formatters, lsp_format = formatters.lsp_format, async = true },
             function(err, did_edit)
-              if not did_edit then
-                vim.notify("Failed to format: " .. err, 4, { title = "Conform" })
+              if err then
+                vim.notify("Failed to format: " .. err, vim.log.levels.ERROR, { title = "Conform" })
+              elseif did_edit then
+                vim.notify("No changes made upon formatting", vim.log.levels.INFO, { title = "Conform" })
               end
             end
           )

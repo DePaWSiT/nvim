@@ -54,6 +54,12 @@ dotnet sdk and runtime ([visual studio installer](https://visualstudio.microsoft
 - git
 - fd or (debian)fd-find
 
+## Mason
+
+For the formatters to work, the mason/bin directory must be added to PATH\
+Add this to bashrc
+`export PATH="$HOME/.local/share/nvim/mason/bin:$PATH"`
+
 ## Rust
 
 - neovim >= 0.12/
