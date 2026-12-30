@@ -5,36 +5,32 @@ return {
   event = { "CmdWinEnter", "BufNewFile", "BufReadPre" },
   version = "1.*",
   opts = function()
-    local lang = require("DePaWSiT.language")
+    local lang = require("DePaWSiT.options")
 
-    local default_const = { "lsp", "lazydev", "path", "snippets", "buffer" }
+    local default_const = { "lsp", "path", "snippets", "buffer" }
+    local provider_const = {}
+    local file_const = {}
 
-    local provider_const = {
-      dadbod = { name = "dadbod", module = "vim_dadbod_completion.blink" },
-      lazydev = {
+    if lang.lua then
+      table.insert(default_const, 1, "lazydev")
+      provider_const["lazydev"] = {
         name = "lazydev",
         module = "lazydev.integrations.blink",
         score_offset = 1000,
-      },
-    }
-
-    if lang.csharp then
-      table.insert(default_const, 2, "easy-dotnet")
-
-      provider_const["easy-dotnet"] = {
-        name = "easy-dotnet",
-        enabled = true,
-        module = "easy-dotnet.completion.blink",
-        score_offset = 1000,
-        async = true,
       }
+    end
+
+    if lang.sql then
+      provider_const["dadbod"] = {
+        name = "dadbod",
+        module = "vim_dadbod_completion.blink",
+      }
+      file_const.sql = { "dadbod" }
     end
 
     local sources = {
       default = default_const,
-      per_filetype = {
-        sql = { "snippets", "dadbod", "buffer" },
-      },
+      per_filetype = file_const,
       providers = provider_const,
     }
     return {
@@ -60,7 +56,7 @@ return {
       sources = sources,
 
       -- (Default) Only show the documentation popup when manually triggered
-      completion = { documentation = { auto_show = true } },
+      completion = { documentation = { auto_show = false } },
 
       -- Default list of enabled providers defined so that you can extend it
       -- elsewhere in your config, without redefining it, due to `opts_extend`

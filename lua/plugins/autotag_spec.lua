@@ -1,6 +1,6 @@
 return {
   "windwp/nvim-ts-autotag",
-  ft = { "html", "xml", "xaml" },
+  ft = { "html", "javascript", "typescript", "xaml", "markdown", "xml" },
   opts = {
     opts = {
       enable_close = true,

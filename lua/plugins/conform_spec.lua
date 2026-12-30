@@ -28,40 +28,41 @@ return {
       },
     }
   end,
-  opts = {
-    log_level = vim.log.levels.DEBUG,
-    formatters_by_ft = {
-      cs = { "csharpier" },
-      xml = { "xmlformatter" }, -- Works for both .xml and .xaml files
-      html = { "prettier" },
-      css = { "prettier" },
-      javascript = { "prettier" },
-      javascriptreact = { "prettier" },
-      typescript = { "prettier" },
-      typescriptreact = { "prettier" },
-      json = { "prettier" },
-      scss = { "prettier" },
-      markdown = { "prettier" },
-      lua = { "stylua" },
-    },
-    formatters = {
-      csharpier = {
-        command = "csharpier",
-        args = { "format", "--stdin-path", "$FILENAME", "--write-stdout" },
-        stdin = true,
+  opts = function()
+    return {
+      formatters_by_ft = {
+        cs = { "csharpier" },
+        xml = { "xmlformatter" }, -- Works for both .xml and .xaml files
+        html = { "prettier" },
+        css = { "prettier" },
+        javascript = { "prettier" },
+        javascriptreact = { "prettier" },
+        typescript = { "prettier" },
+        typescriptreact = { "prettier" },
+        json = { "prettier" },
+        scss = { "prettier" },
+        markdown = { "prettier" },
+        lua = { "stylua" },
       },
-      xmlformatter = {
-        command = "xmlformat",
-        args = { "--blanks", "--indent", 2, "--indent-char", " ", "-" },
-        stdin = true,
+      formatters = {
+        xmlformatter = {
+          command = "xmlformat",
+          args = { "--blanks", "--indent", 2, "--indent-char", " ", "-" },
+          stdin = true,
+        },
+        csharpier = {
+          command = "csharpier",
+          args = { "format", "--stdin-path", "$FILENAME", "--write-stdout" },
+          stdin = true,
+        },
+        prettier = {
+          command = "prettier",
+          args = { "--write", "--log-level", "silent", "--stdin-filepath", "$FILENAME" },
+          stdin = true,
+        },
       },
-      prettier = {
-        command = "prettier",
-        args = { "--write", "--log-level", "silent", "--stdin-filepath", "$FILENAME" },
-        stdin = true,
-      },
-    },
-  },
+    }
+  end,
   config = function(_, opts)
     opts.format_on_save = function(bufnr)
       local formatters = require("format-toggle").available_formatters(bufnr)

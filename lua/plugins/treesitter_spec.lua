@@ -2,15 +2,15 @@ return {
   "nvim-treesitter/nvim-treesitter",
   branch = "main",
   enabled = true,
-  event = { "BufNewFile", "BufReadPre" },
+  -- event = { "BufNewFile", "BufReadPre" },
   build = ":TSUpdate",
   config = function()
-    require("nvim-treesitter").install({
+    local op = require("DePaWSiT.options")
+    local tbl = {
       -- A
       -- B
       -- C
       "c",
-      "c_sharp",
       "css",
       -- D
       -- E
@@ -20,23 +20,18 @@ return {
       "html",
       -- I
       -- J
-      "java",
-      "javadoc",
       -- K
       -- L
-      "lua",
       -- M
       "markdown",
       "markdown_inline",
       -- N
       -- O
       -- P
-      "python",
       -- Q
       "query",
       -- R
       "regex",
-      "rust",
       -- S
       -- T
       "toml",
@@ -49,6 +44,33 @@ return {
       -- Y
       "yaml",
       -- Z
-    })
+    }
+
+    if op.bash then
+      table.insert(tbl, "bash")
+    end
+
+    if op.csharp then
+      table.insert(tbl, "c_sharp")
+    end
+
+    if op.java then
+      table.insert(tbl, "java")
+      table.insert(tbl, "javadoc")
+    end
+
+    if op.lua then
+      table.insert(tbl, "lua")
+    end
+
+    if op.python then
+      table.insert(tbl, "python")
+    end
+
+    if op.rust then
+      table.insert(tbl, "rust")
+    end
+
+    require("nvim-treesitter").install(tbl)
   end,
 }

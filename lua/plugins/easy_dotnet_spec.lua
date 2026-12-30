@@ -2,8 +2,7 @@ return {
   "GustavEikaas/easy-dotnet.nvim",
   lazy = true,
   enabled = function()
-    local lang = require("DePaWSiT.language")
-    return lang.csharp
+    return require("DePaWSiT.options").csharp
   end,
   ft = { "cs", "sln", "slnx", "csproj", "props", "csx", "targets" },
   cmd = "Dotnet",
@@ -15,7 +14,7 @@ return {
     lsp = {
       enabled = true,
       roslynator_enabled = true,
-      suggest_updates = false,
+      suggest_updates = true,
     },
   },
   dev = false,

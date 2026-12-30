@@ -1,5 +1,8 @@
 return {
   "folke/lazydev.nvim",
+  enabled = function()
+    return require("DePaWSiT.options").lua
+  end,
   ft = "lua",
   opts = {
     library = {
